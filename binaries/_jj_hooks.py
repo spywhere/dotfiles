@@ -351,7 +351,7 @@ def changed_files(real_jj, globals_, root, revision, filesets=None):
         globals_,
         root,
         revision,
-        'diff.files().map(|file| file.path() ++ "\\0")',
+        'diff.files().map(|file| file.path() ++ "\\0").join("")',
     )
 
 
