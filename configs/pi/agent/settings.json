@@ -8,14 +8,19 @@
     "npm:pi-hashline-edit-pro",
     "npm:pi-image-view",
     "npm:@pi-vault/pi-dcp",
-    "npm:agent-ste"
+    "npm:agent-ste",
+    "npm:pi-service-tier",
+    "npm:pi-sticky-last-prompt",
+    "npm:@narumitw/pi-caffeinate"
   ],
-  "defaultTools": ["+codemode"],
+  "defaultTools": [
+    "+codemode"
+  ],
   "theme": "dark",
   "collapseChangelog": true,
   "enableInstallTelemetry": false,
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.1-sol",
+  "defaultModel": "gpt-6.2-sol",
   "tuiMode": "fullscreen",
   "fullscreenScrollbar": "auto",
   "hideThinkingBlock": false,
