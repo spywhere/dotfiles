@@ -216,7 +216,7 @@ use_brew() {
   return 0
 }
 
-# use_brew_tap <package>
+# use_brew_tap <name> [url]
 use_brew_tap() {
   return 0
 }

@@ -169,8 +169,14 @@ update() {
 }
 
 tap_repo() {
-  for tap_repo__repo in "$@"; do
-    _run_brew tap "$tap_repo__repo"
+  for tap_repo__record in "$@"; do
+    tap_repo__name=$(parse_field "$tap_repo__record" tap)
+    tap_repo__url=$(parse_field "$tap_repo__record" url)
+    if test -n "$tap_repo__url"; then
+      _run_brew tap "$tap_repo__name" "$tap_repo__url"
+    else
+      _run_brew tap "$tap_repo__name"
+    fi
   done
 }
 
@@ -225,8 +231,7 @@ install_packages() {
         fi
       fi
     elif test "$install_packages__manager" = "tap"; then
-      install_packages__tap="$(parse_field "$install_packages__package" tap)"
-      install_packages__tap_repos="$(_add_to_list "$install_packages__tap_repos" "$install_packages__tap")"
+      install_packages__tap_repos="$(_add_to_list "$install_packages__tap_repos" "$install_packages__package")"
     elif test "$install_packages__manager" = "mas"; then
       install_packages__package_id="$(parse_field "$install_packages__package" package)"
       install_packages__mas_packages="$(_add_to_list "$install_packages__mas_packages" "$install_packages__package_id")"
@@ -484,16 +489,16 @@ use_brew_tap() {
     return
   fi
 
-  _use_brew_tap__tap="$1"
-  _use_brew_tap__api="$2"
-
-  if test "$_use_brew_tap__api" = "yes" && _has_skip brew-api; then
+  if test "${2-}" = "yes" && _has_skip brew-api; then
     return
   fi
 
   field manager tap
-  field tap "$_use_brew_tap__tap"
-  add_package "$_use_brew_tap__tap"
+  field tap "$1"
+  if test -n "${2-}" && test "$2" != "yes"; then
+    field url "$2"
+  fi
+  add_package "$1"
 }
 
 use_mas() {

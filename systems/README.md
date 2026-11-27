@@ -63,8 +63,9 @@ fetching latest version
   - `name`: Package name
   - `kind`: `formula`, `cask`, or `service`; `service` only starts the named
     service and does not install its formula
-- `use_brew_tap <name>`: Add Homebrew tap
+- `use_brew_tap <name> [url]`: Add Homebrew tap
   - `name`: Tap name
+  - `url`: Explicit clone URL for taps outside GitHub
 - `use_mas <package> <appid>`: Install an app from Mac AppStore using MAS
   - `package`: Package name
   - `appid`: MAS Application ID
