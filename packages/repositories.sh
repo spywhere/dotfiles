@@ -19,3 +19,4 @@ fi
 
 # MacOS
 use_brew_tap 'homebrew/autoupdate'
+use_brew_tap 'spywhere/casks' 'https://gitlab.com/spywhere/homebrew-casks.git'
