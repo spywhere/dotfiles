@@ -25,5 +25,10 @@
   "fullscreenScrollbar": "auto",
   "hideThinkingBlock": false,
   "quietStartup": true,
-  "showCacheMissNotices": true
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  }
 }
